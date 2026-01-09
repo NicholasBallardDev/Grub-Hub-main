@@ -1,0 +1,97 @@
+<%- include('partials/header', {title: 'Grub Hub', user: user}) %>
+
+<div class="container-fluid py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold mb-1">
+                    <span class="me-2">📚</span>All Recipes
+                </h1>
+                <p class="lead text-muted">This is the hub for your grub.</p>
+            </div>
+
+            <div class="card shadow-sm p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <a class="btn btn-primary me-2" href="/add-recipe-33861536" id="addRecipe">➕ Add New Recipe</a>
+                        <a class="btn btn-primary me-2" href="/update-recipe-33861536" id="updateRecipe">🔃 Update Recipe</a>
+                        <a class="btn btn-danger me-2" href="/delete-recipe-33861536">Delete Recipe</a>
+                    </div>
+                    <div>
+                        <span class="badge bg-secondary rounded-pill p-2"><%= recipes.length %> recipes</span>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <% if (recipes.length === 0) { %>
+                        <p class="text-muted text-center">No recipes found.</p>
+                    <% } else { %>
+                        <table class="table table-striped table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <% attributes.forEach(attr => { %>
+                                        <th><%= attr.charAt(0).toUpperCase() + attr.slice(1) %></th>
+                                    <% }) %>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% recipes.forEach(recipe => { %>
+                                    <tr>
+                                        <% attributes.forEach(attr => { %>
+                                            <td>
+                                                <% if (attr === "ingredients" || attr === "instructions") { %>
+                                                    <% recipe[attr].forEach(item => { %>
+                                                        <% if (attr=== "ingredients") {%>
+                                                             -
+                                                        <% } %>
+                                                        <%= item %><br>
+                                                    <% }); %>
+                                                <% } else { %>
+                                                    <%= recipe[attr] %>
+                                                <% } %>
+                                            </td>
+                                        <% }) %>
+                                        <td>
+                                            <form action="/delete-recipe/<%= recipe.recipeId %>-33861536" method="POST" class="d-inline">
+                                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="deleteToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="2000">
+        <div class="d-flex">
+        <div class="toast-body">
+            ✅ Recipe deleted successfully!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="updateToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="2000">
+        <div class="d-flex">
+        <div class="toast-body">
+            ✅ Recipe updated successfully!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script src="showToast.js"></script>
+
+<%- include('partials/footer', {title: 'Grub Hub'}) %>

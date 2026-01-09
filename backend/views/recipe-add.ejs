@@ -1,0 +1,96 @@
+<%- include('partials/header', {title: 'Grub Hub', user: user}) %>
+
+<div class="container py-5 d-flex flex-column align-items-center">
+    <div class="text-center mb-4">
+        <h1>Add a New Recipe</h1>
+        <p class="text-muted">Share your favourite dishes with the world!</p>
+    </div>
+
+    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+        <div id="error-message" class="alert alert-danger" role="alert">
+            <%= errorMessage %>
+        </div>
+    <% } else { %>
+        <div id="error-message" style="display: none;"></div>
+    <% } %>
+
+    <div class="d-flex justify-content-center border p-3 rounded">
+        <form action="/add-recipe-33861536" method="POST">
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="title" class="form-label fw-semibold">Recipe Title</label>
+                    <input type="text" class="form-control" id="title" name="title"
+                        value="<%= formData ? formData.title : '' %>" required>
+                </div>
+
+                <div class="col">
+                    <label for="chef" class="form-label fw-semibold">Chef</label>
+                    <input type="text" class="form-control" id="chef" name="chef"
+                        value="<%= formData ? formData.chef : '' %>" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="mealType" class="form-label fw-semibold">Meal Type</label>
+                    <select class="form-select" id="mealType" name="mealType" aria-label="Default select example" required>
+                        <option disabled value="" <%= !formData || !formData.mealType ? 'selected' : '' %>>Select meal type...</option>
+                        <% mealTypes.forEach(meal => { %>
+                            <option value="<%= meal %>" <%= formData && formData.mealType === meal ? 'selected' : '' %>><%= meal %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="col">
+                    <label for="cuisineType" class="form-label fw-semibold">Cuisine</label>
+                    <select class="form-select" id="cuisineType" name="cuisineType" aria-label="Default select example" required>
+                        <option disabled value="" <%= !formData || !formData.cuisineType ? 'selected' : '' %>>Select cuisine type...</option>
+                        <% cuisines.forEach(cuisine => { %>
+                            <option value="<%= cuisine %>" <%= formData && formData.cuisineType === cuisine ? 'selected' : '' %>><%= cuisine %></option>
+                        <% }) %>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="prepTime" class="form-label fw-semibold">Prep Time (Minutes)</label>
+                    <input type="number" class="form-control" id="prepTime" name="prepTime"
+                        value="<%= formData ? formData.prepTime : '' %>" required>
+                </div>
+
+                <div class="col">
+                    <label for="difficulty" class="form-label fw-semibold">Difficulty</label>
+                    <select class="form-select" id="difficulty" name="difficulty" aria-label="Default select example" required>
+                        <option disabled value="" <%= !formData || !formData.difficulty ? 'selected' : '' %>>Select difficulty...</option>
+                        <% difficulties.forEach(level => { %>
+                            <option value="<%= level %>" <%= formData && formData.difficulty === level ? 'selected' : '' %>><%= level %></option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="col">
+                    <label for="servings" class="form-label fw-semibold">Servings</label>
+                    <input type="number" class="form-control" id="servings" name="servings"
+                        value="<%= formData ? formData.servings : '' %>" required>
+                </div>
+            </div>
+
+            <div>
+                <label for="ingredients" class="form-label fw-semibold">Ingredients (Separate with commas ',')</label>
+                <textarea class="form-control" id="ingredients" name="ingredients" required><%= formData && formData.ingredients ? (Array.isArray(formData.ingredients) ? formData.ingredients.join(', ') : formData.ingredients) : '' %></textarea>
+            </div>
+            
+            <div>
+                <label for="instructions" class="form-label fw-semibold">Instructions (Separate with commas ',')</label>
+                <textarea class="form-control mb-3" id="instructions" name="instructions" required><%= formData && formData.instructions ? (Array.isArray(formData.instructions) ? formData.instructions.join(', ') : formData.instructions) : '' %></textarea>
+            </div>
+
+            <div class="row">
+                <a class="btn btn-outline-primary col-auto m-2" href="/view-recipe-33861536">View Recipes</a>
+                <button type="submit" class="btn btn-primary col-auto m-2">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('partials/footer', {title: 'Grub Hub'}) %>

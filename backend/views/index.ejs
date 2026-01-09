@@ -1,0 +1,124 @@
+<%- include('partials/header', {title: 'Grub Hub', user: user}) %>
+
+<!-- Hero -->
+<section class="text-light p-5 mb-5" style="background: linear-gradient(to right, #009614, #9cdf02);">
+    <div class="container">
+        <div class="d-flex flex-column align-items-center text-center">
+            <h1 class="display-4 fw-bold mb-3">Grub Hub</h1>
+            <p class="lead mb-4">Welcome back, <span class="fw-semibold"><%= user.fullname %></span>!</p>
+            <div class="bg-white bg-opacity-10 rounded-4 p-4" style="min-width: 280px; max-width: 400px;">
+                <p class="mb-2"><strong>User ID:</strong> <%= user.userId %></p>
+                <p class="mb-2"><strong>Email:</strong> <%= user.email %></p>
+                <p class="mb-0"><strong>Role:</strong> <%= user.role %></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Analytics -->
+ <div class="container my-5">
+    <div class="row g-4">
+
+        <!-- Total Users Card -->
+        <div class="col-md-4">
+            <div class="card text-white bg-primary h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Total Users</h5>
+                    <h2 class="card-text"><%= statistics.userNum %></h2>
+                    <p class="card-text">Registered users in the system</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Recipes Card -->
+        <div class="col-md-4">
+            <div class="card text-white bg-success h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Total Recipes</h5>
+                    <h2 class="card-text"><%= statistics.recipeNum %></h2>
+                    <p class="card-text">Recipes in the database</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Items Card -->
+        <div class="col-md-4">
+            <div class="card text-white bg-info h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Inventory Items</h5>
+                    <h2 class="card-text"><%= statistics.inventoryNum %></h2>
+                    <p class="card-text">Items in inventory</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Recipes -->
+<div class="d-flex justify-content-center gap-4">
+  
+  <% if (user.role === 'chef') { %>
+    <div class="card col-md-4" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Recipes</h5>
+            <p class="card-text">Make some cool recipes!</p>
+        </div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+                <a href="/add-recipe-33861536" class="btn btn-primary w-100">Add New Recipe ➕</a>
+            </li>
+            <li class="list-group-item">
+                <a href="/view-recipe-33861536" class="btn btn-primary w-100">View All Recipes 📖</a>
+            </li>
+            <li class="list-group-item">
+                <a href="/recipe-filter-33861536" class="btn btn-primary w-100">Recipe Filter Search 🔍</a>
+            </li>
+            <li class="list-group-item">
+                <a href="/delete-recipe-33861536" class="btn btn-danger w-100">Delete Recipe 🔫</a>
+            </li>
+        </ul>
+    </div>
+  <% } %>
+
+  <% if (['chef', 'admin', 'manager'].includes(user.role)) { %>
+    <div class="card col-md-4" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Inventory</h5>
+            <p class="card-text">Track what's in your pantry!</p>
+        </div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+                <a href="/add-inventory-33861536" class="btn btn-primary w-100">Add New Ingredient ➕</a>
+            </li>
+            <li class="list-group-item">
+                <a href="/view-inventory-33861536" class="btn btn-primary w-100">View Your Inventory 📖</a>
+            </li>
+            <li class="list-group-item">
+                <a href="/delete-inventory-33861536" class="btn btn-danger w-100">Delete Ingredient 🔫</a>
+            </li>
+        </ul>
+    </div>
+  <% } %>
+
+  <% if (user.role === 'admin') { %>
+    <div class="card col-md-4" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Reports</h5>
+            <p class="card-text">Here is what we have been cookin up!</p>
+        </div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+                <a href="#" class="btn btn-primary w-100">Not Implemented 📖</a>
+            </li>
+            <li class="list-group-item">
+                <a href="#" class="btn btn-danger w-100">Not Implemented 🔫</a>
+            </li>
+        </ul>
+    </div>
+  <% } %>
+
+</div>
+
+<%- include('partials/footer', {title: 'Grub Hub'}) %>

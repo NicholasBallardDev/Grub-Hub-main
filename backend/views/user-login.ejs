@@ -1,0 +1,43 @@
+<%- include('partials/header', {title: 'Grub Hub', user: null}) %>
+
+<div class="container d-flex flex-column align-items-center justify-content-center" style="min-height: 85vh;">
+    <div class="text-center mb-4">
+        <h1 class="fw-bold">Login</h1>
+        <p class="text-muted">Add another layer to your Grub!</p>
+
+        <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+            <div id="error-message" class="alert alert-danger w-75 mx-auto" role="alert">
+                <%= errorMessage %>
+            </div>
+        <% } else { %>
+            <div id="error-message" style="display: none;"></div>
+        <% } %>
+    </div>
+
+    <div class="card shadow-lg w-50 rounded-4">
+        <div class="card-body p-4">
+            <form action="/login-33861536" method="POST" class="w-100 mb-3">
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold">Email</label>
+                    <input type="text" class="form-control" id="email" name="email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold">Password</label>
+                    <input type="text" class="form-control" id="password" name="password" required>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-3">
+                        Login
+                    </button>
+                </div>
+            </form>
+            <div class="text-center">
+                <p class="fw-semibold">Don't have an account? <a href="/register-33861536">Register here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer', {title: 'Grub Hub'}) %>

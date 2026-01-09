@@ -1,0 +1,95 @@
+<%- include('partials/header', {title: 'Grub Hub', user: user}) %>
+
+<div class="container py-5 d-flex flex-column align-items-center">
+    <div class="text-center mb-4">
+        <h1>Add a New Ingredient</h1>
+        <p>Add another layer to your Grub!</p>
+
+        <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+            <div id="error-message" class="alert alert-danger" role="alert">
+                <%= errorMessage %>
+            </div>
+        <% } else { %>
+            <div id="error-message" style="display: none;"></div>
+        <% } %>
+    </div>
+
+    <div class="d-flex justify-content-center border p-3 w-50 rounded">
+        <form action="/add-inventory-33861536" method="POST" class="w-100">
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="ingredientName" class="form-label fw-semibold">Ingredient Name</label>
+                    <input type="text" class="form-control" id="ingredientName" name="ingredientName"
+                        value="<%= formData ? formData.ingredientName : '' %>" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="quantity" class="form-label fw-semibold">Quantity</label>
+                    <input type="number" class="form-control" id="quantity" name="quantity"
+                        value="<%= formData ? formData.quantity : '' %>" step="any" required>
+                </div>
+
+                <div class="col">
+                    <label for="unit" class="form-label fw-semibold">Unit</label>
+                    <select class="form-select" id="unit" name="unit" required>
+                        <option value="" disabled <%= !formData || !formData.unit ? 'selected' : '' %>>Select a unit</option>
+                        <% units.forEach(unit => { %>
+                            <option value="<%= unit %>" <%= formData && formData.unit === unit ? 'selected' : '' %>><%= unit %></option>
+                        <% }); %>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="category" class="form-label fw-semibold">Category</label>
+                <select class="form-select" id="category" name="category" required>
+                    <option value="" disabled <%= !formData || !formData.category ? 'selected' : '' %>>Select a category</option>
+                    <% categories.forEach(category => { %>
+                        <option value="<%= category %>" <%= formData && formData.category === category ? 'selected' : '' %>><%= category %></option>
+                    <% }); %>
+                </select>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="purchaseDate" class="form-label fw-semibold">Purchase Date</label>
+                    <input type="date" class="form-control" id="purchaseDate" name="purchaseDate"
+                        value="<%= formData ? formData.purchaseDate : '' %>" required>
+                </div>
+
+                <div class="col">
+                    <label for="expirationDate" class="form-label fw-semibold">Expiration Date</label>
+                    <input type="date" class="form-control" id="expirationDate" name="expirationDate"
+                        value="<%= formData ? formData.expirationDate : '' %>" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="location" class="form-label fw-semibold">Location</label>
+                    <select class="form-select" id="location" name="location" required>
+                        <option value="" disabled <%= !formData || !formData.location ? 'selected' : '' %>>Select a location</option>
+                        <% locations.forEach(location => { %>
+                            <option value="<%= location %>" <%= formData && formData.location === location ? 'selected' : '' %>><%= location %></option>
+                        <% }); %>
+                    </select>
+                </div>
+
+                <div class="col">
+                    <label for="cost" class="form-label fw-semibold">Cost ($)</label>
+                    <input type="number" class="form-control mb-3" id="cost" name="cost" step="0.01"
+                        value="<%= formData ? formData.cost : '' %>" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <a class="btn btn-outline-primary col-auto m-2" href="/view-inventory-33861536">View Inventory</a>
+                <button type="submit" class="btn btn-primary col-auto m-2">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('partials/footer', {title: 'Grub Hub'}) %>

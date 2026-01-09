@@ -1,0 +1,99 @@
+<div class="container py-5 d-flex flex-column align-items-center">
+  <div class="text-center mb-4">
+    <h1>Update a Recipe</h1>
+    <p class="text-muted">Revolutionise your dishes!</p>
+  </div>
+
+  <!-- Error message -->
+  @if (error != ''){
+    <div id="error-message" class="alert alert-danger" role="alert">
+      {{ error }}
+    </div>
+  }
+
+  <div class="w-100" style="max-width: 700px;">
+    <!-- Recipe ID -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="mb-3">
+          <label for="recipeId" class="form-label fw-semibold">Recipe ID</label>
+          <input class="form-control" list="datalistOptions" [(ngModel)]="recipe.recipeId" (change)="onRecipeIdChange()" placeholder="Type to search..." />
+          <datalist id="datalistOptions">
+            <option *ngFor="let r of recipes" [value]="r.recipeId"></option>
+          </datalist>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Recipe Details -->
+    <div class="card mb-4">
+      <div class="card-body" id="recipePreview">
+        <div class="row mb-3">
+          <input type="hidden" [(ngModel)]="recipe.userId" name="userId" />
+          <div class="col">
+            <label for="title" class="form-label fw-semibold">Recipe Title</label>
+            <input type="text" class="form-control" [(ngModel)]="recipe.title" name="title" required />
+          </div>
+
+          <div class="col">
+            <label for="chef" class="form-label fw-semibold">Chef</label>
+            <input type="text" class="form-control" [(ngModel)]="recipe.chef" name="chef" required />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col">
+            <label for="mealType" class="form-label fw-semibold">Meal Type</label>
+            <select class="form-select" [(ngModel)]="recipe.mealType" name="mealType" required>
+              <option disabled value="">Select meal type...</option>
+              <option *ngFor="let meal of mealTypes" [value]="meal">{{ meal }}</option>
+            </select>
+          </div>
+
+          <div class="col">
+            <label for="cuisineType" class="form-label fw-semibold">Cuisine</label>
+            <select class="form-select" [(ngModel)]="recipe.cuisineType" name="cuisineType" required>
+              <option disabled value="">Select cuisine type...</option>
+              <option *ngFor="let cuisine of cuisines" [value]="cuisine">{{ cuisine }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col">
+            <label for="prepTime" class="form-label fw-semibold">Prep Time (Minutes)</label>
+            <input type="number" class="form-control" [(ngModel)]="recipe.prepTime" name="prepTime" required />
+          </div>
+
+          <div class="col">
+            <label for="difficulty" class="form-label fw-semibold">Difficulty</label>
+            <select class="form-select" [(ngModel)]="recipe.difficulty" name="difficulty" required>
+              <option disabled value="">Select difficulty...</option>
+              <option *ngFor="let level of difficulties" [value]="level">{{ level }}</option>
+            </select>
+          </div>
+
+          <div class="col">
+            <label for="servings" class="form-label fw-semibold">Servings</label>
+            <input type="number" class="form-control" [(ngModel)]="recipe.servings" name="servings" required />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="ingredients" class="form-label fw-semibold">Ingredients (Separate with commas ',')</label>
+          <textarea class="form-control" [(ngModel)]="recipe.ingredients" name="ingredients" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="instructions" class="form-label fw-semibold">Instructions (Separate with commas ',')</label>
+          <textarea class="form-control" [(ngModel)]="recipe.instructions" name="instructions" required></textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-primary" href="/recipe-list">View Recipes</a>
+          <button type="submit" class="btn btn-primary" (click)="editRecipe()">Update Recipe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

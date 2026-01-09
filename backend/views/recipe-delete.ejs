@@ -1,0 +1,55 @@
+<%- include('partials/header', {title: 'Grub Hub', user: user}) %>
+
+<div class="container d-flex flex-column align-items-center">
+    <div>
+        <h1>Delete a Recipe</h1>
+        <p>Is this grub not for the hub?</p>
+    </div>
+
+    <div class="d-flex justify-content-center border p-3 col-md-6">
+        <form action="/delete-recipe-33861536" method="POST" class="col-md-12">
+            <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+                <div id="error-message" class="alert alert-danger" role="alert">
+                    <%= errorMessage %>
+                </div>
+            <% } else { %>
+                <div id="error-message" style="display: none;"></div>
+            <% } %>
+            
+            <label for="recipeId" class="form-label">Recipe ID</label>
+            <input class="form-control" list="datalistOptions" id="recipeId" name="recipeId" placeholder="Type to search...">
+            <datalist id="datalistOptions">
+                <% recipes.forEach(recipe => { %>
+                    <option value="<%= recipe.recipeId %>">
+                <% }); %>
+            </datalist>
+
+            <!-- Recipe Preview -->
+            <div id="recipePreview" class="card mt-3 w-100 h-60">
+                <div class="card-body">
+                    <h5 id="title">Not Found</h5>
+                    <p><strong>Recipe ID:</strong> <span id="recId"></span></p>
+                    <p><strong>Meal Type:</strong> <span id="mealType"></span></p>
+                    <p><strong>Cuisine:</strong> <span id="cuisineType"></span></p>
+                    <p><strong>Difficulty:</strong> <span id="difficult"></span></p>
+                    <p><strong>Prep Time:</strong> <span id="prepTime"></span></p>
+                    <p><strong>Servings:</strong> <span id="servings"></span></p>
+                    <div class="alert alert-danger mt-2">⚠️ This recipe will be permanently deleted!</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <a class="btn btn-primary col-auto m-2" href="/view-recipe-33861536">View Recipes</a>
+                <button type="submit" class="btn btn-danger col-auto m-2" id="deleteButton" disabled>Delete Recipe</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script id="recipes-data" type="application/json">
+    <%- JSON.stringify(recipes) %>
+</script>
+
+<script src="recipe-preview.js"></script>
+
+<%- include('partials/footer', {title: 'Grub Hub'}) %>

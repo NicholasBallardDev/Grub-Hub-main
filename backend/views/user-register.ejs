@@ -1,0 +1,67 @@
+<%- include('partials/header', {title: 'Grub Hub', user: null}) %>
+
+<div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center">
+    <!-- Title Section -->
+    <div class="text-center">
+        <h1 class="fw-bold display-5">Create an Account</h1>
+        <p class="text-muted">Add another layer to your Grub!</p>
+
+        <div class="text-center mb-4">
+        <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+            <div id="error-message" class="alert alert-danger shadow-sm rounded-3" role="alert">
+                <%= errorMessage %>
+            </div>
+        <% } else { %>
+            <div id="error-message" style="display: none;"></div>
+        <% } %>
+    </div>
+    </div>
+
+    <!-- Registration Form Card -->
+    <div class="card shadow-lg rounded-4 p-4 w-50" >
+        <div class="card-body">
+            <form action="/register-33861536" method="POST" class="w-100 mb-3">
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="fullname" class="form-label fw-semibold">Full Name</label>
+                    <input type="text" class="form-control" id="fullname" name="fullname" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="roles" class="form-label fw-semibold">Role</label>
+                    <select class="form-select" id="role" name="role" required>
+                        <option selected disabled value="">Select Role...</option>
+                        <% roles.forEach(role => { %>
+                            <option value="<%= role %>"><%= role %></option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label for="phone" class="form-label fw-semibold">Phone</label>
+                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="+61 400 000 000" required>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-3">
+                        Create Account
+                    </button>
+                </div>
+            </form>
+            <div class="text-center">
+                <p class="fw-semibold">Already have an account? <a href="/login-33861536">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer', {title: 'Grub Hub'}) %>

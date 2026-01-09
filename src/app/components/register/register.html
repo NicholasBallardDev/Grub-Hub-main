@@ -1,0 +1,56 @@
+<div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center">
+  <div class="text-center">
+    <h1 class="fw-bold display-5">Create an Account</h1>
+    <p class="text-muted">Add another layer to your Grub!</p>
+
+    @if (error != ''){
+      <div id="error-message" class="alert alert-danger" role="alert">
+        {{ error }}
+      </div>
+    }
+  </div>
+
+  <div class="card shadow-lg rounded-4 p-4 w-50">
+    <div class="card-body">
+        <div class="mb-3">
+          <label for="email" class="form-label fw-semibold">Email</label>
+          <input type="email" class="form-control" [(ngModel)] = "user.email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label fw-semibold">Password</label>
+          <input type="password" class="form-control" [(ngModel)] = "user.password" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="fullname" class="form-label fw-semibold">Full Name</label>
+          <input type="text" class="form-control" [(ngModel)] = "user.fullname" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="role" class="form-label fw-semibold">Role</label>
+          <select class="form-select" [(ngModel)] = "user.role" required>
+            <option selected disabled value="">Select Role...</option>
+            <option value="chef">chef</option>
+            <option value="admin">admin</option>
+            <option value="manager">manager</option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label for="phone" class="form-label fw-semibold">Phone</label>
+          <input type="tel" class="form-control" [(ngModel)] = "user.phone" placeholder="+61 400 000 000" required>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary btn-lg rounded-3" (click) = "register()">
+            Create Account
+          </button>
+        </div>
+
+      <div class="text-center">
+        <p class="fw-semibold">Already have an account? <a routerLink="/login">Login here</a></p>
+      </div>
+    </div>
+  </div>
+</div>

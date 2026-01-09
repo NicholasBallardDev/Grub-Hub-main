@@ -1,0 +1,54 @@
+@if(recipe){
+  <div class="modal fade" [class.show]="showModal" [style.display]="showModal ? 'block' : 'none'" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title">{{ recipe.title }}</h5>
+          <button type="button" class="btn-close" (click)="close()"></button>
+        </div>
+
+        <div class="modal-body">
+          <dl class="row">
+            <dt class="col-sm-3">Chef</dt>
+            <dd class="col-sm-9">{{ recipe.chef }}</dd>
+
+            <dt class="col-sm-3">Meal Type</dt>
+            <dd class="col-sm-9">{{ recipe.mealType }}</dd>
+
+            <dt class="col-sm-3">Cuisine</dt>
+            <dd class="col-sm-9">{{ recipe.cuisineType }}</dd>
+
+            <dt class="col-sm-3">Prep Time</dt>
+            <dd class="col-sm-9">{{ recipe.prepTime }} minutes</dd>
+
+            <dt class="col-sm-3">Difficulty</dt>
+            <dd class="col-sm-9">{{ recipe.difficulty }}</dd>
+
+            <dt class="col-sm-3">Servings</dt>
+            <dd class="col-sm-9">{{ recipe.servings }}</dd>
+
+            <dt class="col-sm-3">Ingredients</dt>
+            <dd class="col-sm-9">
+              <ul>
+                <li *ngFor="let ing of recipe?.ingredients">{{ ing }}</li>
+              </ul>
+            </dd>
+
+            <dt class="col-sm-3">Instructions</dt>
+            <dd class="col-sm-9">
+              <ol>
+                <li *ngFor="let step of recipe?.instructions">{{ step }}</li>
+              </ol>
+            </dd>
+          </dl>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="close()">Close</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+}

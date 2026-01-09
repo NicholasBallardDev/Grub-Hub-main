@@ -1,0 +1,127 @@
+<%- include('partials/header', {title: 'Grub Hub', user: user}) %>
+
+<div class="container py-5 d-flex flex-column align-items-center">
+
+    <div class="text-center mb-4">
+        <h1>Update a New Recipe</h1>
+        <p class="text-muted">Revolutionise your dishes!</p>
+    </div>
+
+    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+        <div id="error-message" class="alert alert-danger w-100" role="alert">
+            <%= errorMessage %>
+        </div>
+    <% } else { %>
+        <div id="error-message" style="display: none;"></div>
+    <% } %>
+
+    <form action="/update-recipe-33861536" method="POST" class="w-100" style="max-width: 700px;">
+        
+        <!-- Recipe ID -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="recipeId" class="form-label fw-semibold">Recipe ID</label>
+                    <input class="form-control" list="datalistOptions" id="recipeId" name="recipeId" placeholder="Type to search...">
+                    <datalist id="datalistOptions">
+                        <% recipes.forEach(recipe => { %>
+                            <option value="<%= recipe.recipeId %>">
+                        <% }); %>
+                    </datalist>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Recipe Details -->
+        <div class="card mb-4">
+            <div class="card-body" id="recipePreview">
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label for="title" class="form-label fw-semibold">Recipe Title</label>
+                        <input type="text" class="form-control" id="title" name="title"
+                            value="<%= formData ? formData.title : '' %>" required>
+                    </div>
+
+                    <div class="col">
+                        <label for="chef" class="form-label fw-semibold">Chef</label>
+                        <input type="text" class="form-control" id="chef" name="chef"
+                            value="<%= formData ? formData.chef : '' %>" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label for="mealType" class="form-label fw-semibold">Meal Type</label>
+                        <select class="form-select" id="mealType" name="mealType" required>
+                            <option disabled value="" <%= !formData || !formData.mealType ? 'selected' : '' %>>Select meal type...</option>
+                            <% mealTypes.forEach(meal => { %>
+                                <option value="<%= meal %>" <%= formData && formData.mealType === meal ? 'selected' : '' %>><%= meal %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <label for="cuisineType" class="form-label fw-semibold">Cuisine</label>
+                        <select class="form-select" id="cuisineType" name="cuisineType" required>
+                            <option disabled value="" <%= !formData || !formData.cuisineType ? 'selected' : '' %>>Select cuisine type...</option>
+                            <% cuisines.forEach(cuisine => { %>
+                                <option value="<%= cuisine %>" <%= formData && formData.cuisineType === cuisine ? 'selected' : '' %>><%= cuisine %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label for="prepTime" class="form-label fw-semibold">Prep Time (Minutes)</label>
+                        <input type="number" class="form-control" id="prepTime" name="prepTime"
+                            value="<%= formData ? formData.prepTime : '' %>" required>
+                    </div>
+
+                    <div class="col">
+                        <label for="difficulty" class="form-label fw-semibold">Difficulty</label>
+                        <select class="form-select" id="difficulty" name="difficulty" required>
+                            <option disabled value="" <%= !formData || !formData.difficulty ? 'selected' : '' %>>Select difficulty...</option>
+                            <% difficulties.forEach(level => { %>
+                                <option value="<%= level %>" <%= formData && formData.difficulty === level ? 'selected' : '' %>><%= level %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <label for="servings" class="form-label fw-semibold">Servings</label>
+                        <input type="number" class="form-control" id="servings" name="servings"
+                            value="<%= formData ? formData.servings : '' %>" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="ingredients" class="form-label fw-semibold">Ingredients (Separate with commas ',')</label>
+                    <textarea class="form-control" id="ingredients" name="ingredients" required><%= formData && formData.ingredients ? (Array.isArray(formData.ingredients) ? formData.ingredients.join(', ') : formData.ingredients) : '' %></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="instructions" class="form-label fw-semibold">Instructions (Separate with commas ',')</label>
+                    <textarea class="form-control" id="instructions" name="instructions" required><%= formData && formData.instructions ? (Array.isArray(formData.instructions) ? formData.instructions.join(', ') : formData.instructions) : '' %></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-primary" href="/view-recipe-33861536">View Recipes</a>
+                    <button type="submit" class="btn btn-primary" id="updateButton">Update Recipe</button>
+                </div>
+
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<script id="recipes-data" type="application/json">
+    <%- JSON.stringify(recipes) %>
+</script>
+
+<script src="autofill-recipe.js"></script>
+
+
+<%- include('partials/footer', {title: 'Grub Hub'}) %>

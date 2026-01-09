@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-success" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/" style="margin: 5px;">Grub Hub</a>
+            <img src="logo.png" alt="Your Company Logo" style="width: 15px; margin-top: 5px;">
+            
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <% if (user) { %>
+                        <% if (user.role === 'chef') { %>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/view-recipe-33861536">Recipes</a>
+                            </li>
+                        <% } %>
+
+                        <% if (['chef', 'admin', 'manager'].includes(user.role)) { %>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/view-inventory-33861536">Inventory</a>
+                            </li>
+                        <% } %>
+
+                        <% if (user.role === 'admin') { %>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Reports</a>
+                            </li>
+                        <% } %>
+                    <% } %>
+                </ul>
+
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="me-2">
+                        <form action="/logout-33861536" method="POST" style="display:inline;" id="logoutForm">
+                            <button type="submit" class="nav-link btn btn-link p-0" style="text-decoration:none;">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</body>
+</html>

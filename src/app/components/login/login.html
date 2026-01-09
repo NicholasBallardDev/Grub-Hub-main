@@ -1,0 +1,47 @@
+<div class="container d-flex flex-column align-items-center justify-content-center" style="min-height: 85vh;">
+  <div class="text-center mb-4">
+    <h1 class="fw-bold">Login</h1>
+    <p class="text-muted">Add another layer to your Grub!</p>
+  </div>
+
+  @if (error != ''){
+      <div id="error-message" class="alert alert-danger" role="alert">
+        {{ error }}
+      </div>
+    }
+    
+  <div class="card shadow-lg w-50 rounded-4">
+    <div class="card-body p-4">
+        <div class="mb-3">
+          <label for="email" class="form-label fw-semibold">Email</label>
+          <input type="email"
+                 class="form-control"
+                 [(ngModel)] = "user.email"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label fw-semibold">Password</label>
+          <input type="password"
+                 class="form-control"
+                 [(ngModel)] = "user.password"
+                 required>
+        </div>
+
+        <div class="d-grid">
+          <button (click) = "login()"
+                  class="btn btn-primary btn-lg rounded-3"
+                  >
+            Login
+          </button>
+        </div>
+
+      <div class="text-center">
+        <p class="fw-semibold">
+          Don't have an account?
+          <a routerLink="/register">Register here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

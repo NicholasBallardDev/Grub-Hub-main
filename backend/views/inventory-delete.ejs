@@ -1,0 +1,48 @@
+<%- include('partials/header', {title: 'Grub Hub', user: user}) %>
+
+<div class="container d-flex flex-column align-items-center">
+    <div>
+        <h1>Delete an Inventory Item</h1>
+        <p>Is this grub not for the hub?</p>
+    </div>
+
+    <div class="d-flex justify-content-center border p-3 col-md-6">
+        <form action="/delete-inventory-33861536" method="POST" class="col-md-12">
+            
+            <label for="inventoryId" class="form-label">Inventory ID</label>
+            <input class="form-control" list="datalistOptions" id="inventoryId" name="inventoryId" placeholder="Type to search...">
+            <datalist id="datalistOptions">
+                <% inventory.forEach(item => { %>
+                    <option value="<%= item.inventoryId %>">
+                <% }); %>
+            </datalist>
+
+            <!-- Recipe Preview -->
+            <div id="inventoryPreview" class="card mt-3 w-100 h-60">
+                <div class="card-body">
+                    <h5 id="ingredientName">Not Found</h5>
+                    <p><strong>Inventory ID:</strong> <span id="invId"></span></p>
+                    <p><strong>Quantity:</strong> <span id="quantity"></span></p>
+                    <p><strong>Category:</strong> <span id="category"></span></p>
+                    <p><strong>Purchase Date:</strong> <span id="purchaseDate"></span></p>
+                    <p><strong>Expiration Date:</strong> <span id="expirationDate"></span></p>
+                    <p><strong>Cost:</strong> <span id="cost"></span></p>
+                    <div class="alert alert-danger mt-2">⚠️ This item will be permanently deleted!</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <a class="btn btn-primary col-auto m-2" href="/view-inventory-33861536">View Inventory</a>
+                <button type="submit" class="btn btn-danger col-auto m-2" id="deleteButton" disabled>Delete Item</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script id="inventory-data" type="application/json">
+    <%- JSON.stringify(inventory) %>
+</script>
+
+<script src="inventory-preview.js"></script>
+
+<%- include('partials/footer', {title: 'Grub Hub'}) %>

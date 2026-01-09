@@ -1,0 +1,88 @@
+<div class="container py-5">
+  <!-- Title and description -->
+  <header class="text-center mb-5">
+    <h1>🔍 Recipe Filter</h1>
+    <p>
+      Discover delicious recipes by filtering them based on your preferences for meal type, cuisine, and difficulty level.
+    </p>
+  </header>
+
+  <div class="mb-4">
+    <div class="input-group input-group-lg">
+      <span class="input-group-text bg-white">
+        <i class="bi bi-search"></i>Search
+      </span>
+      <input 
+        type="text" 
+        class="form-control" 
+        placeholder="Search by recipe name or chef" 
+        [(ngModel)]="search"
+      >
+    </div>
+  </div>
+
+  <!-- Filter Controls -->
+  <div class="card shadow-sm p-4 mb-5">
+    <div class="d-flex flex-md-row justify-content-between flex-wrap gap-3">
+      <!-- Meal Type -->
+      <div>
+        <label for="mealTypeFilter" class="form-label mb-2 fw-medium">Meal Type</label>
+        <select id="mealTypeFilter" class="form-select filter-btn" [(ngModel)]="selectedMealType">
+          <option value="all">All</option>
+          <option *ngFor="let type of mealTypes" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+
+      <!-- Cuisine -->
+      <div>
+        <label for="cuisineFilter" class="form-label mb-2 fw-medium">Cuisine</label>
+        <select id="cuisineFilter" class="form-select filter-btn" [(ngModel)]="selectedCuisine">
+          <option value="all">All</option>
+          <option *ngFor="let cuisine of cuisineTypes" [value]="cuisine">{{ cuisine }}</option>
+        </select>
+      </div>
+
+      <!-- Difficulty -->
+      <div>
+        <label for="difficultyFilter" class="form-label mb-2 fw-medium">Difficulty</label>
+        <select id="difficultyFilter" class="form-select filter-btn" [(ngModel)]="selectedDifficulty">
+          <option value="all">All</option>
+          <option *ngFor="let diff of difficulties" [value]="diff">{{ diff }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recipe List -->
+ 
+    <div class="row row-cols-md-2 row-cols-lg-3 g-4">
+      @for (recipe of filterRecipes; track recipe.recipeId) {
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5 fw-semibold mb-2">{{ recipe.title }}</h3>
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <span class="badge bg-secondary">{{ recipe.mealType }}</span>
+              <span class="badge bg-secondary">{{ recipe.cuisineType }}</span>
+              <span class="badge bg-secondary">{{ recipe.difficulty }}</span>
+            </div>
+            <div class="mb-3">
+              <p class="card-text mb-1"><span class="fw-semibold">Chef:</span> {{ recipe.chef }}</p>
+              <p class="card-text mb-1"><span class="fw-semibold">Prep Time:</span> {{ recipe.prepTime }}</p>
+              <p class="card-text"><span class="fw-semibold">Servings:</span> {{ recipe.servings }}</p>
+            </div>
+            <div>
+              <p class="card-text fw-medium mb-1">Ingredients:</p>
+              <ul class="mb-0">
+                <li *ngFor="let ingredient of recipe.ingredients">{{ ingredient }}</li>
+              </ul>
+            </div>
+            
+          </div>
+          <button class="btn btn-primary w-100" (click)="detailView.open(recipe)">View</button>
+          <app-recipe-detail-view #detailView></app-recipe-detail-view>
+        </div>
+      </div>
+    }
+    </div>
+</div>

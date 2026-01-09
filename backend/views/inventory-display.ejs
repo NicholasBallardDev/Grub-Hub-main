@@ -1,0 +1,117 @@
+<%- include('partials/header', {title: 'Grub Hub', user: user}) %>
+
+<div class="container-fluid py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold mb-1">
+                    <span class="me-2">📚</span>All Inventory
+                </h1>
+                <p class="lead text-muted">This is the hub for your grub.</p>
+            </div>
+            
+            <!-- Dashboard -->
+            <div class="card shadow-sm p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <a class="btn btn-primary me-2" href="/add-inventory-33861536" id="addinventoryItem">➕ Add New Item</a>
+                        <a class="btn btn-primary me-2" href="/update-inventory-33861536" id="updateInventoryItem">🔃 Update an Item</a>
+                        <a class="btn btn-danger me-2" href="/delete-inventory-33861536">Delete an Item</a>
+                    </div>
+                    <div>
+                        <span class="badge bg-success rounded-pill p-2">Total Value: $<%= totalValue %></span>
+                        <span class="badge bg-secondary rounded-pill p-2"><%= inventory.length %> items</span>
+                    </div>
+                </div>
+                
+                <!-- Table -->
+                <div class="table-responsive">
+                    <% if (inventory.length === 0) { %>
+                        <p class="text-muted text-center">No inventory found.</p>
+                    <% } else { %>
+                        <table class="table table-striped table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <% attributes.forEach(attr => { %>
+                                        <th><%= attr.charAt(0).toUpperCase() + attr.slice(1) %></th>
+                                    <% }) %>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% 
+                                    const getCellValue = (attr, inventoryItem, isExpiringSoon, isExpired) => {
+                                        if (attr === "ingredients" || attr === "instructions") {
+                                            return inventoryItem[attr].join('<br>');
+                                        } else if (attr === "expirationDate" && isExpired) {
+                                            return `${inventoryItem[attr]} <span class="badge bg-danger rounded-pill">Expired!</span>`;
+                                        } else {
+                                            return inventoryItem[attr];
+                                        }
+                                    };
+                                %>
+                                <% inventory.forEach(inventoryItem => { %>
+                                    <% 
+                                        const now = new Date();
+                                        const expiration = new Date(inventoryItem.expirationDate);
+                                        const isExpired = now >= expiration;
+                                        const oneWeek = 7 * 24 * 60 * 60 * 1000;
+                                        const isExpiringSoon = expiration - now <= oneWeek;
+                                    %>
+                                    <tr class="<%= isExpired ? 'table-danger' : isExpiringSoon ? 'table-warning' : '' %>">
+                                        <% attributes.forEach(attr => { %>
+                                            <td>
+                                                <% if (attr === "quantity") { %>
+                                                    <%= inventoryItem[attr] %>
+                                                    <% if (inventoryItem[attr] <= 2) { %>
+                                                        <span class="badge <%= inventoryItem[attr] === 0 ? 'bg-danger' : 'bg-warning text-dark' %> ms-2">
+                                                            <%= inventoryItem[attr] === 0 ? "Out of Stock" : "Low Stock" %>
+                                                        </span>
+                                                    <% } %>
+                                                <% } else { %>
+                                                    <%- getCellValue(attr, inventoryItem, isExpiringSoon, isExpired) %>
+                                                <% } %>
+                                            </td>
+                                        <% }) %>
+                                        <td>
+                                            <form action="/delete-inventory/<%= inventoryItem.inventoryId %>-33861536" method="POST" class="d-inline">
+                                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="deleteToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="2000">
+        <div class="d-flex">
+        <div class="toast-body">
+            ✅ Item deleted successfully!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="updateToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="2000">
+        <div class="d-flex">
+        <div class="toast-body">
+            ✅ Item Updated successfully!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script src="showToast.js"></script>
+
+<%- include('partials/footer', {title: 'Grub Hub'}) %>
